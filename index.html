@@ -40,15 +40,22 @@ body.open{overflow:auto}
 .intro-footer{position:absolute;right:16px;bottom:clamp(38px,7vh,58px);left:16px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
 .intro-footer .label{color:#f5e5bb;text-shadow:0 1px 5px rgba(25,18,8,.7);font-size:clamp(.58rem,1.5vw,.72rem);letter-spacing:clamp(.18em,1vw,.38em)}
 .intro-date{font-family:var(--sans);font-size:clamp(.58rem,1.4vw,.72rem);letter-spacing:.2em;text-transform:uppercase;color:#f5e5bb;text-shadow:0 1px 5px rgba(25,18,8,.7)}
-.rib{position:absolute;top:50%;margin-top:-12px;height:24px;width:50%;z-index:4;opacity:0;background:linear-gradient(180deg,#8a6414,#e8c468 16%,#faeaa8 36%,#c99a35 56%,#e8c468 80%,#8a6414);box-shadow:0 6px 14px rgba(80,50,0,.35)}
+.rib{position:absolute;top:50%;margin-top:-12px;height:24px;width:50%;z-index:4;opacity:1;padding:0;border:0;appearance:none;background:linear-gradient(180deg,#8a6414,#e8c468 16%,#faeaa8 36%,#c99a35 56%,#e8c468 80%,#8a6414);box-shadow:0 6px 14px rgba(80,50,0,.35);cursor:pointer}
+.rib:focus-visible{outline:3px solid #fff6dc;outline-offset:4px}
 .rl{left:0;transform-origin:0 50%;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%)}
 .rr{right:0;transform-origin:100% 50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 50%)}
 .rib::after{content:"";position:absolute;inset:6px 0;border-top:1px dashed rgba(90,60,0,.4);border-bottom:1px dashed rgba(90,60,0,.4)}
-.bow{position:absolute;left:50%;top:50%;width:clamp(110px,24vw,170px);margin:-60px 0 0 clamp(-85px,-12vw,-55px);z-index:5;opacity:0;filter:drop-shadow(0 8px 8px rgba(80,50,0,.4))}
-.cut{font-family:var(--sans);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);background:rgba(243,233,214,.7);border:1px solid var(--gold);padding:14px 26px;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
-.cut:hover{background:var(--gold);color:#fff}
-.cut:focus-visible,.btn:focus-visible{outline:2px solid var(--gold-d);outline-offset:4px}
+.bow{position:absolute;left:50%;top:50%;width:clamp(110px,24vw,170px);margin:-60px 0 0 clamp(-85px,-12vw,-55px);z-index:5;opacity:1;filter:drop-shadow(0 8px 8px rgba(80,50,0,.4))}
+.pull-hint{position:absolute;left:calc(50% - 16px);top:calc(50% - 34px);z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:0;pointer-events:none;text-align:left}
+.pull-finger{position:relative;top:30px;display:block;width:clamp(50px,13vw,60px);height:auto;overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,20,8,.35));animation:hand-pull 1.8s ease-in-out infinite}
+.pull-finger .cls-1{fill:#231f20}
+.pull-label{margin:8px 0 0 58px;color:#5d4312;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 3px rgba(243,233,214,.9)}
+.cut{min-width:min(280px,calc(100vw - 48px));min-height:60px;padding:16px 30px;border:2px solid #fff0c4;border-radius:4px;background:linear-gradient(135deg,#f5d77f,#b8892e 55%,#8a6414);box-shadow:0 5px 18px rgba(24,18,10,.5),0 0 0 3px rgba(236,201,106,.35);font-family:var(--sans);font-size:clamp(.95rem,2vw,1.1rem);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#fff9e8;text-shadow:0 1px 3px rgba(42,34,25,.75);cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+.intro-footer .cut{transform:translateY(-60px)}
+.cut:hover{background:linear-gradient(135deg,#ffe9a6,#c99a35 55%,#8a6414);color:#fff}
+.cut:focus-visible,.btn:focus-visible{outline:3px solid #fff6dc;outline-offset:5px}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(184,137,46,.15)}}
+@keyframes hand-pull{0%,100%{transform:translateY(0)}38%,62%{transform:translateY(8px)}}
 #intro.opening{animation:intro-fade .7s ease-in-out 2.1s both}
 #intro.opening .intro-photo{animation:photo-release 2.8s ease-in-out both}
 #intro.opening .frame{animation:frame-release .7s ease-in-out 1.35s both}
@@ -57,10 +64,11 @@ body.open{overflow:auto}
 #intro.opening .rl{animation:ribbon-left 2.25s cubic-bezier(.42,0,.18,1) both}
 #intro.opening .rr{animation:ribbon-right 2.25s cubic-bezier(.42,0,.18,1) both}
 #intro.opening .bow{animation:bow-release 1.75s ease-in-out .25s both}
+#intro.opening .pull-hint{opacity:0}
 body.opening main{animation:main-reveal 2.45s cubic-bezier(.2,.7,.2,1) .25s both}
-@keyframes ribbon-left{0%,16%{opacity:0;transform:scaleX(0)}28%,52%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:translateX(-115%) rotate(2deg) translateY(8px)}}
-@keyframes ribbon-right{0%,16%{opacity:0;transform:scaleX(0)}28%,52%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:translateX(115%) rotate(-2deg) translateY(8px)}}
-@keyframes bow-release{0%,12%{opacity:0;transform:scale(.55)}28%,55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(14px) rotate(12deg) scale(.75)}}
+@keyframes ribbon-left{0%,16%{opacity:1;transform:scaleX(1)}28%,52%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:translateX(-115%) rotate(2deg) translateY(8px)}}
+@keyframes ribbon-right{0%,16%{opacity:1;transform:scaleX(1)}28%,52%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:translateX(115%) rotate(-2deg) translateY(8px)}}
+@keyframes bow-release{0%,12%{opacity:1;transform:scale(1)}28%,55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(14px) rotate(12deg) scale(.75)}}
 @keyframes card-release{to{opacity:0;transform:translate(-50%,-53%) scale(.97)}}
 @keyframes footer-release{to{opacity:0;transform:translateY(8px)}}
 @keyframes frame-release{to{opacity:0}}
@@ -143,15 +151,18 @@ body{font-size:clamp(16px,4vw,19px)}
 .logo-wordmark{width:clamp(150px,49vw,220px)}
 .intro-card .logo-mark{width:clamp(70px,23vw,110px)}
 .intro-footer{bottom:max(30px,calc(env(safe-area-inset-bottom) + 18px))}
-.cut{padding:11px 20px;font-size:.7rem;letter-spacing:.22em}
+.cut{min-height:58px;padding:14px 22px;font-size:.9rem;letter-spacing:.15em}
 .rib{height:20px;margin-top:-10px}
 .bow{width:clamp(100px,28vw,130px);margin-left:clamp(-65px,-14vw,-50px)}
 .cd{gap:clamp(6px,2vw,12px)}.cd div{padding:14px 2px 10px}.cd span{font-size:.55rem;letter-spacing:.18em}
 .ph{grid-auto-rows:clamp(150px,48vw,220px);gap:10px}.ph figure:nth-child(2){grid-column:auto}.ph figure:nth-child(4){grid-column:span 2}
 .btns{gap:10px}.btn{padding:12px 16px;letter-spacing:.16em}
 }
+@media(max-width:360px){
+.pull-label{font-size:.54rem;letter-spacing:.08em}
+}
 @media(prefers-reduced-motion:reduce){
-.cut,.cue{animation:none}
+.cut,.cue,.pull-finger{animation:none}
 }
 </style>
 </head>
@@ -163,7 +174,7 @@ body{font-size:clamp(16px,4vw,19px)}
   <div class="intro-photo" id="introPhoto" aria-hidden="true"></div>
   <div class="frame"></div>
   <div class="intro-card"><div class="logo" data-logo></div></div>
-  <div class="rib rl"></div><div class="rib rr"></div>
+  <button class="rib rl" type="button" aria-label="Open the invitation by untying the ribbon"></button><button class="rib rr" type="button" aria-label="Open the invitation by untying the ribbon"></button>
   <svg class="bow" viewBox="0 0 170 130" aria-hidden="true">
     <g class="tl"><path d="M76 70 52 124 70 114 78 127 90 74Z" fill="url(#g)" stroke="#8a6414"/></g>
     <g class="tr"><path d="M94 70 118 124 100 114 92 127 80 74Z" fill="url(#g)" stroke="#8a6414"/></g>
@@ -171,6 +182,12 @@ body{font-size:clamp(16px,4vw,19px)}
     <g class="lr"><path d="M85 60C125 4 166 18 158 60 166 102 125 116 85 60Z" fill="url(#g)" stroke="#8a6414" stroke-width="1.5"/></g>
     <g class="kn"><circle cx="85" cy="60" r="15" fill="url(#g)" stroke="#8a6414" stroke-width="1.5"/></g>
   </svg>
+  <span class="pull-hint" aria-hidden="true">
+    <svg class="pull-finger" viewBox="0 0 85.55 122.88">
+      <path class="cls-1" d="M31.66,83.11a2.37,2.37,0,0,1-4.74,0V78.74a2.82,2.82,0,0,1-.36-.24C25.06,77.3,23.4,76,22,74.77c-2.07-1.69-4.45-3.64-6.1-5a8.76,8.76,0,0,0-3.65-1.84,3.78,3.78,0,0,0-2.06.09A2.15,2.15,0,0,0,9,69.15a7.27,7.27,0,0,0-.41,3.33,12.62,12.62,0,0,0,1.15,4.1,27.12,27.12,0,0,0,3,5.06l.15.22,18,27.21a2.36,2.36,0,0,1,.38,1,15.66,15.66,0,0,0,1.92,6.57,2.94,2.94,0,0,0,2.63,1.49H64.05a8.39,8.39,0,0,0,4.8-1.55,15.29,15.29,0,0,0,4.4-5.15l.34-.58c3.5-6,6.89-11.87,7.24-18.81l-.18-8c0-.11,0-.23,0-.35l0-1.89c.07-5.32.15-11.9-4.72-12.73H72.78c0,1.5-.11,3-.2,4.5-.09,1.32-.17,2.6-.17,3.81a2.37,2.37,0,0,1-4.73,0c0-1.22.09-2.64.18-4.1.32-5,.68-10.77-3.33-11.49H61.42a2.76,2.76,0,0,1-.51,0c0,1.81-.09,3.69-.2,5.5-.09,1.32-.17,2.6-.17,3.81a2.37,2.37,0,1,1-4.73,0c0-1.22.09-2.63.18-4.1.32-5,.68-10.77-3.33-11.49H49.55a2.11,2.11,0,0,1-.62-.08v9.17a2.37,2.37,0,0,1-4.74,0V39.93c0-4.11-1.68-6.71-3.82-7.8a5.48,5.48,0,0,0-2.47-.6,5.38,5.38,0,0,0-2.46.6c-2.13,1.08-3.78,3.69-3.78,7.9V83.11ZM11.92,37.63a3.12,3.12,0,1,1,0,6.23H3.11a3.12,3.12,0,0,1,0-6.23ZM20.82,19a3.12,3.12,0,0,1-4.43,4.39l-7-7A3.11,3.11,0,1,1,13.82,12l7,7Zm41,24.84a3.12,3.12,0,0,1,0-6.23h8.81a3.12,3.12,0,1,1,0,6.23ZM57.3,22.73a3.12,3.12,0,0,1-4.42-4.4l7-7a3.12,3.12,0,0,1,4.42,4.4l-7,7Zm-17-10.81a3.12,3.12,0,1,1-6.23,0V3.11a3.12,3.12,0,0,1,6.23,0v8.81Zm26.8,78.56a1.94,1.94,0,1,1,3.87,0v8.84a1.94,1.94,0,0,1-3.87,0V90.48ZM55.64,86.57a1.94,1.94,0,0,1,3.87,0V99.32a1.94,1.94,0,0,1-3.87,0V86.57ZM26.92,72.72V40c0-6.26,2.8-10.3,6.37-12.12a10.21,10.21,0,0,1,9.2,0c3.61,1.82,6.44,5.86,6.44,12V50.78a2.51,2.51,0,0,1,.62-.08h3.26a2.33,2.33,0,0,1,.53.06,7.89,7.89,0,0,1,7.08,6.49,2.36,2.36,0,0,1,1-.22h3.26a2.33,2.33,0,0,1,.53.06c4.68.72,6.57,3.6,7.24,7.24a2.22,2.22,0,0,1,.37,0h3.26a2.33,2.33,0,0,1,.53.06c9,1.38,8.85,10.29,8.76,17.47,0,3.38.1,6.76.18,10.14a2.43,2.43,0,0,1,0,.27c-.4,8.12-4.08,14.46-7.87,21l-.32.57a20.15,20.15,0,0,1-5.82,6.69,13.15,13.15,0,0,1-7.47,2.38H35.86a7.35,7.35,0,0,1-6.6-3.58,19.2,19.2,0,0,1-2.62-8.08L9,84.47a32,32,0,0,1-3.52-6,17.06,17.06,0,0,1-1.53-5.71,11.59,11.59,0,0,1,.82-5.56,6.7,6.7,0,0,1,3.64-3.58,8.25,8.25,0,0,1,4.74-.35,13.42,13.42,0,0,1,5.76,2.84c1.43,1.18,3.79,3.12,6.09,5l2,1.61Z"/>
+    </svg>
+    <span class="pull-label">Click on the ribbon</span>
+  </span>
   <div class="intro-footer">
     <button class="cut" id="cutBtn" type="button">Untie the ribbon</button>
     <span class="label">You are cordially invited to the</span>
@@ -265,19 +282,19 @@ body{font-size:clamp(16px,4vw,19px)}
   <p class="sub">Want an invitation like this for your event?</p>
   <p>We create custom animated invitations for openings, weddings and celebrations. Call or message us with your event details and we will send you a design.</p>
   <div class="btns">
-    <a class="btn fill" id="callStudio" href="#">Call +91 83970 92928</a>
-    <a class="btn" id="waStudio" target="_blank" rel="noopener" href="#">WhatsApp +91 83970 92928</a>
+    <a class="btn fill" id="callStudio" href="#">Call +91 7015085807</a>
+    <a class="btn" id="waStudio" target="_blank" rel="noopener" href="#">WhatsApp +91 7015085807</a>
   </div>
 </section>
-<div id="lb" aria-hidden="true"><img alt=""></div>
 </main>
+<div id="lb" aria-hidden="true"><img alt=""></div>
 
 <script>
 // ---- Editable details ----
 var EVENT = new Date('2026-12-20T11:00:00+05:30'); // opening time (IST)
 var CHIEF_GUEST = 'Shri Ajeet Khatana';
 // --------------------------
-var STUDIO_PHONE = '918397092928';                  // Chanda Photo Studio number with country code, digits only
+var STUDIO_PHONE = '917015085807';                  // Chanda Photo Studio number with country code, digits only
 var WA_TEXT = 'Hello Chanda Photo Studio, I saw the Elaane Saloon invitation and would like one for my event.';
 document.getElementById('guestName').textContent = CHIEF_GUEST;
 document.addEventListener('DOMContentLoaded',function(){
