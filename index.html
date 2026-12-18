@@ -86,6 +86,8 @@ section{position:relative;padding:clamp(54px,8vw,110px) clamp(16px,3vw,28px);tex
 .cg{margin:44px auto 0;max-width:520px;padding:30px 24px;border:1px solid rgba(236,201,106,.5);background:rgba(0,0,0,.22)}
 .cg h3{font-weight:600;font-size:clamp(30px,6vw,44px);margin:.2em 0;line-height:1.15}
 .cg p{margin:0;opacity:.8;font-size:1rem}
+.cg .guest-title{opacity:1;font-size:clamp(1rem,3vw,1.3rem)}
+.cg .guest-note{margin-top:5px;font-style:italic;font-size:.92rem;line-height:1.35}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;margin:44px auto 0}
 .grid3>div{padding:6px 16px}.grid3>div+div{border-left:1px solid rgba(236,201,106,.35)}
 .grid3 b{display:block;font-size:1.5rem;color:#fff;margin:8px 0 2px}.grid3 span.s{font-size:.95rem;opacity:.8}
@@ -199,19 +201,18 @@ body{font-size:clamp(16px,4vw,19px)}
   <p class="sub">of Elaane Saloon</p>
   <div class="diamond"><i></i></div>
   <div class="cg">
-    <span class="label">Chief guest</span>
-    <h3 id="guestName">Shri Ajeet Khatana</br>
-
-Chairperson Representative (Father of Dr. Gunjan Khatana, Chairperson, Nagar Parishad Bhiwadi)</h3>
-    <p>will cut the ribbon and open the saloon</p>
+    <span class="label">Chief Guest</span>
+    <h3 id="guestName">Shri Ajeet Khatana</h3>
+    <p class="guest-title">Chairperson Representative</p>
+    <p class="guest-note">(Father of Dr. Gunjan Khatana, Chairperson, Nagar Parishad Bhiwadi)</p>
   </div>
   <div class="grid3">
     <div><span class="label">Date</span><b>Sunday</b><span class="s">20 December 2026</span></div>
     <div><span class="label">Time</span><b>11:00 AM</b><span class="s">Onwards</span></div>
-    <div><span class="label">Hosted by</span><b>Mr. Istakar</b><span class="s">Owner, Elaane Saloon</span></div>
+    <div><span class="label">Event</span><b>Ribbon Cutting</b><span class="s">Ceremony &amp; Refreshments</span></div>
   </div>
   <div class="venue"><span class="label">Venue</span>
-    <p>Shop No. 11A, Ground Floor, Ashiana Village Centre, Near D Mart, Vasundhara Nagar, U.I.T., Bhiwadi, Rajasthan 301019</p></div>
+    <p>Shop No. 11A, Ground Floor, Ashiana Village Centre, Near D-Mart, Vasundhara Nagar, U.I.T., Bhiwadi, Rajasthan 301019</p></div>
   <div class="btns">
     <a class="btn" href="tel:+917023534638">Call +91 70235 34638</a>
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ashiana+Village+Centre+Vasundhara+Nagar+Bhiwadi+Rajasthan">Get directions</a>
@@ -251,7 +252,7 @@ Chairperson Representative (Father of Dr. Gunjan Khatana, Chairperson, Nagar Par
   <div class="frame"></div>
   <span class="label">Find us</span>
   <h2>Visit Elaane Saloon</h2>
-  <p>Shop No. 11A, Ground Floor, Ashiana Village Centre, Near D Mart, Vasundhara Nagar, U.I.T., Bhiwadi, Rajasthan 301019</p>
+  <p>Shop No. 11A, Ground Floor, Ashiana Village Centre, Near D-Mart, Vasundhara Nagar, U.I.T., Bhiwadi, Rajasthan 301019</p>
   <div class="map-wrap">
     <iframe title="Elaane Saloon location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3515.9649944053845!2d76.81909478085852!3d28.208376113755556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d49c0287aaab7%3A0x1d113c14b4d810be!2sElaane%20Saloon!5e0!3m2!1sen!2sin!4v1797607298065!5m2!1sen!2sin" width="600" height="450" style="position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
@@ -274,7 +275,7 @@ Chairperson Representative (Father of Dr. Gunjan Khatana, Chairperson, Nagar Par
 <script>
 // ---- Editable details ----
 var EVENT = new Date('2026-12-20T11:00:00+05:30'); // opening time (IST)
-var CHIEF_GUEST = 'Chief Guest Name';               // replace with the real name
+var CHIEF_GUEST = 'Shri Ajeet Khatana';
 // --------------------------
 var STUDIO_PHONE = '918397092928';                  // Chanda Photo Studio number with country code, digits only
 var WA_TEXT = 'Hello Chanda Photo Studio, I saw the Elaane Saloon invitation and would like one for my event.';
